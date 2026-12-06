@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rigidity of optimal parent measurements for binary qubit observables</title>
+<meta name="description" content="How many outcomes does a joint qubit measurement need? Optimal parent measurements at critical visibility. 多个量子比特测量能共用一台装置吗？模拟四种自旋测量最少需要几种读数？最优母测量是否唯一？">
+<meta name="citation_title" content="Rigidity of optimal parent measurements for binary qubit observables"><meta name="citation_author" content="Nie, Zirun">
+<meta name="citation_publication_date" content="2026/12/06"><meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/parent-measurement-rigidity/paper.pdf">
+<link rel="canonical" href="https://ghoulrabbit.github.io/parent-measurement-rigidity/">
+<style>body{max-width:46rem;margin:3rem auto;padding:0 1.25rem;font:1.12rem/1.55 Georgia,serif;color:#171717;background:white}h1,h2{line-height:1.2}h2{font-size:1.28em;margin-top:2rem}a{color:#183e64}</style>
+</head><body><main>
+<h1>Rigidity of optimal parent measurements for binary qubit observables</h1><p>Zirun Nie · Qiuzhen College, Tsinghua University · 6 December 2026 · Version 1.0</p>
+<p><a href="paper.pdf">Read the paper (PDF)</a> · <a href="paper.tex">TeX source</a></p>
+<h2>How many outcomes does one device need to simulate several binary qubit measurements, and when is the optimal parent unique?</h2><p>For unbiased binary qubit measurements, equality in the mean-width visibility bound holds exactly for zonoid target hulls. At equality the entire oriented direction distribution is fixed and the effect densities have rank one. A zonotope with m distinct generating lines needs exactly 2m outcomes. The four equally spaced azimuths at one interior latitude require six outcomes at critical visibility. Near equality the paper bounds each spherical-harmonic moment of the parent.</p>
+<p>Zhang, Zhang and Chitambar study the outcome cost of simulating noisy spin measurements. Grinko and Uola give compatibility tests for finite families. This paper asks which oriented parent laws can attain the mean-width bound and how those laws behave near equality.</p><p><a href="https://arxiv.org/abs/2302.09060">Zhang, Zhang and Chitambar, Cost of simulating entanglement in steering scenarios</a> · <a href="https://doi.org/10.1103/vv1h-5mf9">Grinko and Uola, Compatibility of binary qubit measurements</a></p>
+<section lang="zh-CN"><h2>多个量子比特测量能共用一台装置吗？模拟四种自旋测量最少需要几种读数？</h2><p>在相容性的临界噪声下，同一内纬圈上四个方位角等距的测量可以共用一台装置，最少需要六种读数。每次取得一个读数，再按选定的测量规则转成正或负，即可对任意输入态重现所需统计。一般结果刻画平均宽度上界何时取等，以及此时母测量的有向分布和最少结果数。</p></section>
+<h2>Verification</h2><p>Python 3 with NumPy and SciPy. The script checks 15 linear programs, 3,615 support-function identities, 33 exact multipliers and 39 perturbed harmonic moments. <a href="verify.py">Script</a> · <a href="verification.txt">Recorded output</a>. Lean formalization and external peer review are pending.</p>
+<h2>Citation</h2><p>Zirun Nie. Rigidity of optimal parent measurements for binary qubit observables. Preprint, version 1.0, 6 December 2026. https://ghoulrabbit.github.io/parent-measurement-rigidity/</p><p><a href="CITATION.cff">Citation file</a> · <a href="https://github.com/GhoulRabbit/parent-measurement-rigidity">GitHub repository</a></p>
+</main></body></html>

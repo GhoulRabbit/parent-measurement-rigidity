@@ -1,0 +1,5 @@
+15 parent-mass LPs with 7 extra axes each; largest threshold-mass residual 6.661e-16.
+Largest total weight on an individual extra axis 0.000e+00.
+3615 prism support identities; largest residual 3.331e-16.
+33 spherical multipliers integrated exactly with rational polynomial coefficients.
+39 directed harmonic checks on nonsymmetric perturbed parents.

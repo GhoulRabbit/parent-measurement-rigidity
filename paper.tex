@@ -1,0 +1,130 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}\raggedbottom
+\setlength{\emergencystretch}{2em}\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\,\mathrm d}
+\hypersetup{pdftitle={Rigidity of optimal parent measurements for binary qubit observables},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Rigidity of optimal parent measurements for binary qubit observables\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+6 December 2026 \quad Version 1.0
+\end{center}
+\noindent\textbf{Abstract.}
+For a family of unbiased binary qubit observables, the mean width of its symmetric Bloch-vector hull bounds the visibility at which a common parent measurement exists. We characterize equality and all parents at equality. Equality holds precisely for zonoid hulls. Every optimal parent then has rank-one effect densities and the same distribution of oriented Bloch directions, up to relabeling or splitting outcomes. For arbitrary near-optimal parents we bound the error in every spherical harmonic of this distribution, including its odd part. A zonotope with $m$ distinct generating lines requires exactly $2m$ parent outcomes at threshold. For a circle of fixed latitude and its regular prismatic discretizations we give the thresholds and the corresponding parent measurements explicitly.
+
+\section{A question about the measuring device}
+
+Suppose a single qubit device can simulate any one of a prescribed list of noisy spin measurements by processing its classical output. At the least noise that permits such a device, are its own effects determined by the list? Even knowing the symmetrized distribution of its measurement directions leaves open whether it puts the same weight on opposite directions. This distinction changes the number of outcomes that an experiment must resolve.
+
+Write $\symbfit{\sigma}$ for the three Pauli matrices. For a nonempty compact set $\mathcal A\subset S^2$ and a common visibility $\eta\in[0,1]$, the required effects are
+\[
+       E_{\pm|a}=\tfrac12(I\pm\eta a\cdot\symbfit{\sigma}),
+             \qquad a\in\mathcal A .
+\]
+Their symmetric convex hull of target vectors is $K=\operatorname{conv}(\mathcal A\cup-\mathcal A)$. Its support function is $h_K(u)=\max_{x\in K}u\cdot x$. Let $\omega$ denote normalized surface measure on $S^2$ and put $L(K)=2\int h_K\dd\omega$. Under the convention that width in direction $u$ is $h_K(u)+h_K(-u)$, this is the mean width. It is at least one because $K$ contains the segment $[-a,a]$ for a unit vector $a$, and that segment has mean width one. The critical visibility $\eta_*(K)$ is the largest common visibility admitting a parent.
+
+For a finite positive measure $\nu$ on $S^2$, set
+\[
+ (C\nu)(u)=\int |u\cdot n|\dd\nu(n).
+\]
+We call $K$ a centered zonoid if $h_K=C\nu$ for some even positive measure $\nu$. Its total mass is $L(K)$ since $\int|u\cdot n|\dd\omega(u)=1/2$. A finite sum of segments $[-v_i,v_i]$ is a zonotope, represented by mass $|v_i|/2$ at each of the two directions of $v_i$.
+
+Aubrun and Lancien \cite{al} relate quantum measurements to zonoids and record uniqueness of their even generating measure. Zhang, Zhang and Chitambar \cite{zzc} use enclosing zonotopes and mean width to study the outcome cost of noisy spin measurements. Grinko and Uola \cite{gu} characterize compatibility for arbitrary finite families of unbiased binary qubit measurements. Zhang \cite{zhang} treats the related channel problem with ellipsoidal images of the Bloch sphere. Here the object to be recovered is the \emph{oriented} distribution of an arbitrary parent. The odd spherical harmonics of that distribution are invisible to the cosine transform $C$.
+
+Guerini and Terra Cunha \cite{gc} give a perturbation criterion for uniqueness of a joint POVM on the product outcome set of a finite tuple. Our rigidity statement identifies the distribution of effects for parents with arbitrary outcome spaces and arbitrary classical responses. It also controls the errors in this distribution at subcritical visibility.
+
+\section{The visibility bound and its equality cases}
+
+Every qubit parent POVM has the form $G(\dd t)=(I+r(t)\cdot\symbfit{\sigma})\,p(\dd t)$, where $p$ is a probability measure, $|r|\le1$ and $\int r\dd p=0$. Indeed one may take $p$ to be half the trace of the effect measure and expand its positive Radon--Nikodym density in the Pauli basis. A binary response is described by a real measurable $f$ with $|f|\le1$, the probabilities of its two outcomes being $(1\pm f)/2$. It simulates a target vector $x$ exactly when
+\begin{equation}
+          \int f\dd p=0,\qquad \int f r\dd p=x .                  \label{eq:response}
+\end{equation}
+The obtainable vectors form a compact convex symmetric set. Compactness follows from weak-star compactness of the unit ball of $L^\infty(p)$, the closed mean-zero constraint, and continuity of the three coordinate integrals. In particular a parent simulating the list also simulates every $x\in\eta K$.
+
+Let $\mu$ be the pushforward of $|r|p$ under $r\mapsto r/|r|$ on nonzero vectors. Its mass is at most one. Equations \eqref{eq:response} give for each $u$
+\begin{equation}
+                    \eta h_K(u)\le C\mu(u).                      \label{eq:support}
+\end{equation}
+Conversely any \emph{even} probability measure $\nu$ on $S^2$ defines a parent with $p=\nu$, $r(n)=n$. For each $u$ the odd response $f(n)=\operatorname{sgn}(u\cdot n)$ has zero mean and reaches the support value $C\nu(u)$, using $\operatorname{sgn}(0)=0$. Compact convexity shows that its attainable body has exactly this support function.
+
+\begin{theorem}\label{th:main}
+The critical visibility is attained and satisfies $\eta_*(K)\le1/L(K)$. Equality holds precisely when $K$ is a zonoid. In that case let $\nu_*$ be the even generating probability measure of $\eta_* K$. Every critical parent has $|r|=1$ almost everywhere and the distribution of $r$ under $p$ is exactly $\nu_*$. Conversely this distribution gives a critical parent. For $K=\sum_{j=1}^m[-v_j,v_j]$ with distinct nonzero generator lines, the minimum number of outcomes is $2m$. If $\nu_*$ has a non-atomic part, every critical parent also has a non-atomic part.
+\end{theorem}
+
+\begin{proof}
+Integrating \eqref{eq:support} yields $\eta L(K)\le\mu(S^2)\le1$. Any feasible parent can be replaced, without decreasing the attainable visibility, by the even spherical parent with generating measure given by the symmetrization of $\mu$, padded evenly to mass one. This follows from \eqref{eq:support} and the converse just proved. Even probability measures form a weakly compact set. A weak limit of parents for a maximizing sequence preserves every support inequality since $|u\cdot n|$ is continuous in $n$. This gives attainment.
+
+When $\eta=1/L(K)$, both integrated inequalities are equalities. Therefore $|r|=1$ almost everywhere. The continuous nonnegative gap in \eqref{eq:support} has integral zero, so $\eta h_K=C\mu$ everywhere. Hence $K$ is a zonoid. Conversely its even generating measure normalized to mass one supplies the claimed parent at this visibility. The even part of any critical $\mu$ is unique by injectivity of the cosine transform on even measures, also proved by the multipliers below.
+
+It remains to determine the odd part. For almost every $u$ the equator $u\cdot n=0$ has zero $\mu$-mass, by Fubini's theorem. Choose an attainable point of $\eta K$ with support value $\eta h_K(u)$ and a response for it. The integrand $|u\cdot r|-f(u\cdot r)$ is nonnegative and has zero integral. Hence this response agrees almost everywhere with $\operatorname{sgn}(u\cdot r)$. Its zero mean gives
+\[
+             \int\operatorname{sgn}(u\cdot n)\dd\mu(n)=0
+                          \quad\text{for almost every }u .
+\]
+Section~\ref{sec:harmonics} shows that all odd harmonic multipliers of this hemispherical transform are nonzero. All odd harmonic moments therefore vanish, so $\mu$ is even by density of spherical polynomials. Since $|r|=1$, this is the actual outcome-direction law. The two directions of each distinct generator carry positive mass $|v_j|/(2L(K))$. The canonical parent realizes these $2m$ masses and any other parent must realize every one of them. An atomic outcome can push forward only to an atom, giving the last assertion as well.
+\end{proof}
+
+\section{Stability of the direction law}\label{sec:harmonics}
+
+For a zonoid target and a parent feasible at $\eta=(1-\delta)\eta_*$, $0\le\delta\le1$, write $\mu$ as above. The following estimates apply also to parents with non-rank-one effects. Let $P_\ell$ be the Legendre polynomial with $P_\ell(1)=1$.
+
+\begin{theorem}\label{th:stability}
+The mean purity defect obeys $\int(1-|r|)\dd p\le\delta$. For a real spherical harmonic $Y_\ell$ of degree $\ell$, an even degree $\ell=2k$ satisfies
+\[
+ \left|\int Y_{2k}\dd(\mu-\nu_*)\right|
+       \le\frac{\delta}{|a_{2k}|}\|Y_{2k}\|_\infty,\qquad
+ a_{2k}=\frac{-P_{2k}(0)}{(2k-1)(2k+2)}.
+\]
+For an odd degree $\ell=2k+1$ one has
+\[
+ \left|\int Y_{2k+1}\dd\mu\right|
+       \le\frac{\delta+2\sqrt\delta}{|b_{2k+1}|}\|Y_{2k+1}\|_\infty,\qquad
+ b_{2k+1}=\frac{P_{2k}(0)}{2k+2}.
+\]
+Consequently the outcome measures on the \emph{closed Bloch ball} of any sequence of parents at visibilities tending to $\eta_*$ converge weakly to the spherical law $\nu_*$.
+\end{theorem}
+\begin{proof}
+Set $g=C\mu-(1-\delta)C\nu_*$. It is nonnegative and $\int g\dd\omega\le\delta/2$, by the mass bound. The same calculation gives $\mu(S^2)\ge1-\delta$. Since $\int C\nu_*\dd\omega=1/2$, it follows that $\|C\mu-C\nu_*\|_{L^1(\omega)}\le\delta$.
+
+Define $H\mu(u)=\int\operatorname{sgn}(u\cdot n)\dd\mu(n)$. For each $u$ choose a response $f$ attaining $(1-\delta)h_{\eta_*K}(u)$. Zero mean of $f$ under $p$ gives $|\int |r| f\dd p|\le\delta$. Put $n=r/|r|$ on $r\ne0$. Outside the belt $|u\cdot n|\le s$, the pointwise discrepancy $|\operatorname{sgn}(u\cdot n)-f|$ is at most $(|u\cdot n|-f(u\cdot n))/s$. Inside it the discrepancy is at most two. Thus, for $0<s\le1$,
+\[
+   |H\mu(u)|\le \delta+2\mu\{n:|u\cdot n|\le s\}+g(u)/s .
+\]
+Averaging in $u$ gives $\|H\mu\|_1\le\delta+2s+\delta/(2s)$ since the belt occupies fraction $s$ of the sphere. Taking $s=\sqrt\delta/2$ for $\delta>0$ proves the bound $\delta+2\sqrt\delta$. At $\delta=0$ let $s\downarrow0$.
+
+For completeness the spherical integration constants can be read off from zonal averaging. On the circle $u\cdot n=t$, the azimuthal average of $Y_\ell(u)$ is $P_\ell(t)Y_\ell(n)$. Indeed, averaging over rotations fixing $n$ projects the degree-$\ell$ harmonics onto the zonal harmonic normalized at $n$. Under $\omega$ the coordinate $t$ has law $\dd t/2$. Fubini therefore gives the multiplier $\frac12\int_{-1}^1 k(t)P_\ell(t)\dd t$ for a kernel $k(u\cdot n)$. For $k(t)=\operatorname{sgn}(t)$ at degree $2j+1$ this is $\int_0^1P_{2j+1}(t)\dd t=b_{2j+1}$. For $k(t)=|t|$ at even degree it is $\int_0^1tP_{2j}(t)\dd t=a_{2j}$. The formulas follow by integrating $(2\ell+1)P_\ell=P'_{\ell+1}-P'_{\ell-1}$ and using $(2\ell+1)tP_\ell=(\ell+1)P_{\ell+1}+\ell P_{\ell-1}$, with $a_0=1/2$ directly. Since $P_{2j}(0)=(-1)^j\binom{2j}{j}/4^j$, every listed multiplier is nonzero. The $L^1$ estimates now imply the two asserted moment bounds and justify the injectivity steps in Theorem~\ref{th:main}.
+
+The bounds and density of spherical polynomials imply weak convergence of $\mu$ to $\nu_*$. For a Lipschitz test function on the closed ball, replacing $r$ by its unit direction and weighting by $|r|$ changes the integral by at most $(\operatorname{Lip}(f)+\|f\|_\infty)\delta$, including the effect of $r=0$. Continuous test functions follow by uniform approximation. This yields the claimed convergence for the actual outcome law.
+\end{proof}
+
+\section{A latitude and its finite discretizations}
+
+Fix $0<\alpha<\pi/2$, and set $s=\sin\alpha$, $c=\cos\alpha$. Take the measurement directions $(s\cos\phi,s\sin\phi,c)$. Over all $\phi$ their symmetric hull is the solid cylinder of radius $s$ and half-height $c$. Its support is $s|(u_x,u_y)|+c|u_z|$. The uniform equatorial probability has cosine transform $2|(u_x,u_y)|/\pi$, and equal pole masses have transform $|u_z|$. Thus
+\begin{equation}
+       \eta_*=\frac{1}{c+\pi s/2}.                               \label{eq:circle}
+\end{equation}
+Every critical parent puts total probability $\eta_* c$ equally on the two poles and distributes the remaining probability uniformly on the equator. In particular there is no countable-outcome critical parent. At $c=0$ this recovers the planar spin threshold $2/\pi$ studied in \cite{zzc}. The least value of \eqref{eq:circle} over latitudes is $1/\sqrt{1+\pi^2/4}$ at $\tan\alpha=\pi/2$.
+
+Now take $2m$ equally spaced azimuths, $m\ge2$. The symmetric hull is a regular $2m$-gonal prism since the base is centrally symmetric. A planar polygon centered at the origin is the sum of segments $[-v_j,v_j]$ whenever its cyclically ordered edges are $2v_1,\ldots,2v_m,-2v_1,\ldots,-2v_m$, because the segment sum has these same successive boundary displacements and the same center. Each horizontal generator of this regular base has length $s\sin(\pi/(2m))$. The vertical segment contributes length $c$. Consequently
+\[
+ \eta_{*,m}=\frac{1}{c+m s\sin(\pi/(2m))},\qquad
+        \text{minimum critical outcome count}=2m+2 .
+\]
+For instance the four azimuths of a square at any interior latitude require six outcomes. The optimal parent measures the two equatorial generator axes and the vertical axis with probabilities proportional to their generator lengths. The formulas converge to \eqref{eq:circle} while the number of individually resolved directions tends to infinity.
+
+\section*{Acknowledgment}
+Zirun Nie proposed prioritizing distinct research questions and identifying the contribution of each result. Astra, the GPT-6-family assistant in OpenAI Codex, selected the parent-measurement question, derived the oriented uniqueness and stability estimates, worked out the prism examples, prepared numerical checks and drafted the manuscript.
+
+\begin{thebibliography}{5}
+\bibitem{al} G. Aubrun and C. Lancien, Zonoids and sparsification of quantum measurements, \emph{Positivity} 20 (2016), 1--23. \href{https://arxiv.org/abs/1309.6003}{arXiv:1309.6003}.
+\bibitem{zzc} Y. Zhang, J. Zhang and E. Chitambar, Cost of simulating entanglement in steering scenarios, \emph{Quantum} 9 (2025), 1902. \href{https://arxiv.org/abs/2302.09060}{arXiv:2302.09060}.
+\bibitem{gu} D. Grinko and R. Uola, Compatibility of binary qubit measurements, \emph{Phys. Rev. Lett.} 135 (2025), 200201. \href{https://doi.org/10.1103/vv1h-5mf9}{doi:10.1103/vv1h-5mf9}.
+\bibitem{zhang} Y. Zhang, Exact incompatibility-breaking criterion for unital qubit channels. \href{https://arxiv.org/abs/2607.27757}{arXiv:2607.27757}.
+\bibitem{gc} L. Guerini and M. Terra Cunha, Uniqueness of the joint measurement and the structure of the set of compatible quantum measurements, \emph{J. Math. Phys.} 59 (2018), 042106. \href{https://arxiv.org/abs/1711.04804}{arXiv:1711.04804}.
+\end{thebibliography}
+\end{document}
